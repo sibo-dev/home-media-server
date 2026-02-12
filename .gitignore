@@ -1,0 +1,10 @@
+config/*
+bazarr/config/*
+lidarr/config/*
+radarr/config/*
+sonarr/config/*
+transmission/config/*
+video-duplicate-finder/config/*
+pihole/etc-pihole/*
+plex/config/*
+Transmission/Data/settings.json

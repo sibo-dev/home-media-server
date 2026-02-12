@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Server Landing Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #181c20;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: #23272b;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0008;
+            padding: 32px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 32px;
+        }
+
+        .app {
+            background: #20242a;
+            border-radius: 8px;
+            padding: 24px 12px 12px 12px;
+            text-align: center;
+            transition: box-shadow 0.2s;
+            box-shadow: 0 1px 4px #0004;
+        }
+
+        .app:hover {
+            box-shadow: 0 4px 16px #0006;
+        }
+
+        .app-logo {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            background: #fff2;
+            border-radius: 50%;
+            padding: 8px;
+        }
+
+        .app-link {
+            color: #61dafb;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .app-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Media Server Dashboard</h1>
+        <div class="grid">
+            <a href="http://localhost:32400/web" target="_blank" class="app" style="text-decoration:none;">
+                <img src="assets/plex.png" alt="Plex" class="app-logo" onerror="this.style.display='none'">
+                <span class="app-link">Plex</span>
+            </a>
+            <a href="http://localhost:4000" target="_blank" class="app" style="text-decoration:none;">
+                <img src="assets/tinymediamanager.png" alt="Tiny Media Manager" class="app-logo"
+                    onerror="this.style.display='none'">
+                <span class="app-link">Tiny Media Manager</span>
+            </a>
+            <a href="http://localhost:5800" target="_blank" class="app" style="text-decoration:none;">
+                <img src="assets/vdf.png" alt="Video Duplicate Finder" class="app-logo"
+                    onerror="this.style.display='none'">
+                <span class="app-link">Video Duplicate Finder</span>
+            </a>
+            <a href="http://localhost:9091" target="_blank" class="app" style="text-decoration:none;">
+                <img src="assets/transmission.png" alt="Transmission" class="app-logo"
+                    onerror="this.style.display='none'">
+                <span class="app-link">Transmission</span>
+            </a>
+            <a href="http://localhost:7878" target="_blank" class="app" style="text-decoration:none;">
+                <img src="assets/radarr.png" alt="Radarr" class="app-logo" onerror="this.style.display='none'">
+                <span class="app-link">Radarr</span>
+            </a>
+            <a href="http://localhost:8989" target="_blank" class="app" style="text-decoration:none;">
+                <img src="assets/sonarr.png" alt="Sonarr" class="app-logo" onerror="this.style.display='none'">
+                <span class="app-link">Sonarr</span>
+            </a>
+            <a href="http://localhost:6767" target="_blank" class="app" style="text-decoration:none;">
+                <img src="assets/bazarr.png" alt="Bazarr" class="app-logo" onerror="this.style.display='none'">
+                <span class="app-link">Bazarr</span>
+            </a>
+            <a href="http://localhost:8686" target="_blank" class="app" style="text-decoration:none;">
+                <img src="assets/lidarr.png" alt="Lidarr" class="app-logo" onerror="this.style.display='none'">
+                <span class="app-link">Lidarr</span>
+            </a>
+        </div>
+
+    </div>
+    <script>
+        // Dynamically update app links to use the current hostname
+        (function () {
+            const host = window.location.hostname;
+            const links = [
+                { selector: '.app-link', parentHref: 'http://localhost:32400/web', newPort: '32400', newPath: '/web' },
+                { selector: '.app-link', parentHref: 'http://localhost:4000', newPort: '4000', newPath: '' },
+                { selector: '.app-link', parentHref: 'http://localhost:5800', newPort: '5800', newPath: '' },
+                { selector: '.app-link', parentHref: 'http://localhost:9091', newPort: '9091', newPath: '' },
+                { selector: '.app-link', parentHref: 'http://localhost:7878', newPort: '7878', newPath: '' },
+                { selector: '.app-link', parentHref: 'http://localhost:8989', newPort: '8989', newPath: '' },
+                { selector: '.app-link', parentHref: 'http://localhost:6767', newPort: '6767', newPath: '' },
+                { selector: '.app-link', parentHref: 'http://localhost:8686', newPort: '8686', newPath: '' },
+            ];
+            // Find all .app elements and update their hrefs
+            document.querySelectorAll('.app').forEach(function (app) {
+                const a = app;
+                const href = a.getAttribute('href');
+                if (!href) return;
+                // Match the port and path from the original href
+                const match = href.match(/localhost:(\d+)(\/\w+)?/);
+                if (match) {
+                    const port = match[1];
+                    const path = match[2] || '';
+                    // Build new href with current hostname
+                    let newHref = 'http://' + host + ':' + port + path;
+                    a.setAttribute('href', newHref);
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
