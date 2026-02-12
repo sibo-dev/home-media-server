@@ -36,6 +36,7 @@ services:
       - VERSION=docker
     volumes:
       - ./plex/config:/config
+      - ./media:/media/
       - /mnt/media/Sibo:/media
       - /mnt/media/Torrents:/media/torrents
     restart: unless-stopped
@@ -49,7 +50,8 @@ services:
       - TZ=Africa/Johannesburg
     volumes:
       - ./transmission/config:/config
-      - /mnt/media/Torrents:/downloads
+      - ./Transmission/Downloads:/Downloads
+      # - /mnt/media/Torrents:/downloads
     ports:
       - 9091:9091
       - 51413:51413

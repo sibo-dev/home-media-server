@@ -8,3 +8,11 @@ video-duplicate-finder/config/*
 pihole/etc-pihole/*
 plex/config/*
 Transmission/Data/settings.json
+
+# Windows
+*.bat
+*.ps1
+*copy.yml
+
+# Media
+media/*
