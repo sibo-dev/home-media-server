@@ -36,9 +36,9 @@ services:
       - VERSION=docker
     volumes:
       - ./plex/config:/config
-      - ./media:/media/
-      - /mnt/media/Sibo:/media
-      - /mnt/media/Torrents:/media/torrents
+      - ./media:/media
+      - /mnt/media/${HDD1}:/media/${name1}
+      - /mnt/media/${HDD2}:/media/${name2}
     restart: unless-stopped
 
   transmission:
@@ -50,8 +50,8 @@ services:
       - TZ=Africa/Johannesburg
     volumes:
       - ./transmission/config:/config
-      - ./Transmission/Downloads:/Downloads
-      # - /mnt/media/Torrents:/downloads
+      # - ./Transmission/Downloads:/Downloads
+      - /mnt/media/${HDD2}:/downloads
     ports:
       - 9091:9091
       - 51413:51413
@@ -67,8 +67,9 @@ services:
       - TZ=Africa/Johannesburg
     volumes:
       - ./radarr/config:/config
-      - /mnt/media/Sibo/Movies:/Sibo
-      - /mnt/media/Torrents:/Torrents
+      - ./media:/media
+      - /mnt/media/${HDD1}/Movies:/media/${name1}
+      - /mnt/media/${HDD2}:/media/${name2}
     ports:
       - 7878:7878
     restart: unless-stopped
@@ -82,8 +83,9 @@ services:
       - TZ=Africa/Johannesburg
     volumes:
       - ./sonarr/config:/config
-      - /mnt/media/Sibo/TV Shows:/Sibo
-      - /mnt/media/Torrents/TV Shows:/Torrents
+      - ./media:/media
+      - /mnt/media/${HDD1}/TV Shows:/media/${name1}
+      - /mnt/media/${HDD2}/TV Shows:/media/${name2}
     ports:
       - 8989:8989
     restart: unless-stopped
@@ -97,8 +99,11 @@ services:
       - TZ=Africa/Johannesburg
     volumes:
       - ./bazarr/config:/config
-      - /mnt/media/Sibo/Movies:/movies
-      - /mnt/media/Sibo/TV Shows:/tv
+      - ./media:/media
+      - /mnt/media/${HDD1}/Movies:/media/${name1}
+      - /mnt/media/${HDD2}/Movies:/media/${name2}
+      - /mnt/media/${HDD1}/TV Shows:/media/${name1}
+      - /mnt/media/${HDD2}/TV Shows:/media/${name2}
     ports:
       - 6767:6767
     restart: unless-stopped

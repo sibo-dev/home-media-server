@@ -1,3 +1,6 @@
+.env
+
+# Configurations
 config/*
 bazarr/config/*
 lidarr/config/*
