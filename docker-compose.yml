@@ -9,21 +9,21 @@ services:
       - ./nginx/html:/usr/share/nginx/html:ro
     restart: unless-stopped
 
-  pihole:
-    image: pihole/pihole:latest
-    container_name: pihole
-    hostname: pihole
-    environment:
-      TZ: Africa/Johannesburg
-      WEBPASSWORD: changeme # change this after first login
-    volumes:
-      - ./pihole/etc-pihole:/etc/pihole
-      - ./pihole/etc-dnsmasq.d:/etc/dnsmasq.d
-    ports:
-      - "53:53/tcp"
-      - "53:53/udp"
-      - "8080:80"
-    restart: unless-stopped
+  # pihole:
+  #   image: pihole/pihole:latest
+  #   container_name: pihole
+  #   hostname: pihole
+  #   environment:
+  #     TZ: Africa/Johannesburg
+  #     WEBPASSWORD: changeme # change this after first login
+  #   volumes:
+  #     - ./pihole/etc-pihole:/etc/pihole
+  #     - ./pihole/etc-dnsmasq.d:/etc/dnsmasq.d
+  #   ports:
+  #     - "53:53/tcp"
+  #     - "53:53/udp"
+  #     - "8080:80"
+  #   restart: unless-stopped
 
   plex:
     image: lscr.io/linuxserver/plex:latest
@@ -39,6 +39,7 @@ services:
       - ./media:/media
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
+      - /mnt/media/${HDD3}:/media/${name3}
     restart: unless-stopped
 
   transmission:
@@ -70,6 +71,7 @@ services:
       - ./media:/media
       - /mnt/media/${HDD1}/Movies:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
+      - /mnt/media/${HDD3}/Plex:/media/${name3}
     ports:
       - 7878:7878
     restart: unless-stopped
@@ -86,6 +88,7 @@ services:
       - ./media:/media
       - /mnt/media/${HDD1}/TV Shows:/media/${name1}
       - /mnt/media/${HDD2}/TV Shows:/media/${name2}
+      - /mnt/media/${HDD3}/Plex/TV Shows:/media/${name3}
     ports:
       - 8989:8989
     restart: unless-stopped
@@ -104,6 +107,9 @@ services:
       - /mnt/media/${HDD2}/Movies:/media/${name2}
       - /mnt/media/${HDD1}/TV Shows:/media/${name1}
       - /mnt/media/${HDD2}/TV Shows:/media/${name2}
+      - /mnt/media/${HDD3}/Plex/Movies:/media/${name3}
+      - /mnt/media/${HDD3}/Plex/Stand-Up:/media/${name3}
+      - /mnt/media/${HDD3}/Plex/TV Shows:/media/${name3}
     ports:
       - 6767:6767
     restart: unless-stopped
