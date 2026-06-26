@@ -9,6 +9,10 @@ services:
       - WATCHTOWER_SCHEDULE=0 0 3 * * 0  # Runs Sundays at 3:00 AM
       - TZ=Africa/Johannesburg
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 100M
 
   nginx:
     image: nginx:alpine
@@ -19,6 +23,10 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - ./nginx/html:/usr/share/nginx/html:ro
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 100M
 
   plex:
     image: lscr.io/linuxserver/plex:latest
@@ -36,6 +44,10 @@ services:
       - /mnt/media/${HDD2}:/media/${name2}
       - /mnt/media/${HDD3}:/media/${name3}
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1000M
 
   transmission:
     image: lscr.io/linuxserver/transmission:latest
@@ -53,6 +65,30 @@ services:
       - 51413:51413
       - 51413:51413/udp
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 300M
+
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Africa/Johannesburg
+    volumes:
+      - ./jellyfin/config:/config
+      - /mnt/media/${HDD1}:/media/${name1}
+      - /mnt/media/${HDD2}:/media/${name2}
+      - /mnt/media/${HDD3}:/media/${name3}
+    ports:
+      - 8096:8096
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1000M
 
   radarr:
     image: lscr.io/linuxserver/radarr:latest
@@ -70,6 +106,10 @@ services:
     ports:
       - 7878:7878
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 400M
 
   sonarr:
     image: lscr.io/linuxserver/sonarr:latest
@@ -87,6 +127,10 @@ services:
     ports:
       - 8989:8989
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 400M
 
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
@@ -108,3 +152,25 @@ services:
     ports:
       - 6767:6767
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 250M
+
+    lidarr:
+    image: lscr.io/linuxserver/lidarr:latest
+    container_name: lidarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - ./lidarr/config:/config
+      - "./Music:/Music"
+    ports:
+      - 8686:8686          # Lidarr Web UI
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 250M

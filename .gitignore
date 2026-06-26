@@ -19,3 +19,6 @@ Transmission/Data/settings.json
 
 # Media
 media/*
+
+# Jellyfin
+jellyfin

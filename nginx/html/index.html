@@ -80,16 +80,21 @@
                 <img src="assets/plex.png" alt="Plex" class="app-logo" onerror="this.style.display='none'">
                 <span class="app-link">Plex</span>
             </a>
+            <a href="http://localhost:8096" target="_blank" class="app" style="text-decoration:none;">
+                <img src="assets/jellyfin.png" alt="Jellyfin" class="app-logo"
+                    onerror="this.style.display='none'">
+                <span class="app-link">Jellyfin</span>
+            </a>
             <a href="http://localhost:4000" target="_blank" class="app" style="text-decoration:none;">
                 <img src="assets/tinymediamanager.png" alt="Tiny Media Manager" class="app-logo"
                     onerror="this.style.display='none'">
                 <span class="app-link">Tiny Media Manager</span>
             </a>
-            <a href="http://localhost:5800" target="_blank" class="app" style="text-decoration:none;">
+            <!-- <a href="http://localhost:5800" target="_blank" class="app" style="text-decoration:none;">
                 <img src="assets/vdf.png" alt="Video Duplicate Finder" class="app-logo"
                     onerror="this.style.display='none'">
                 <span class="app-link">Video Duplicate Finder</span>
-            </a>
+            </a> -->
             <a href="http://localhost:9091" target="_blank" class="app" style="text-decoration:none;">
                 <img src="assets/transmission.png" alt="Transmission" class="app-logo"
                     onerror="this.style.display='none'">
@@ -120,8 +125,9 @@
             const host = window.location.hostname;
             const links = [
                 { selector: '.app-link', parentHref: 'http://localhost:32400/web', newPort: '32400', newPath: '/web' },
+                { selector: '.app-link', parentHref: 'http://localhost:8096', newPort: '8096', newPath: '' },
                 { selector: '.app-link', parentHref: 'http://localhost:4000', newPort: '4000', newPath: '' },
-                { selector: '.app-link', parentHref: 'http://localhost:5800', newPort: '5800', newPath: '' },
+                // { selector: '.app-link', parentHref: 'http://localhost:5800', newPort: '5800', newPath: '' },
                 { selector: '.app-link', parentHref: 'http://localhost:9091', newPort: '9091', newPath: '' },
                 { selector: '.app-link', parentHref: 'http://localhost:7878', newPort: '7878', newPath: '' },
                 { selector: '.app-link', parentHref: 'http://localhost:8989', newPort: '8989', newPath: '' },
