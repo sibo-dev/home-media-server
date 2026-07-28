@@ -1,7 +1,14 @@
+networks:
+  media-net:
+    name: media-net
+    driver: bridge
+
 services:
   watchtower:
     image: nickfedor/watchtower:latest
     container_name: watchtower
+    networks:
+      - media-net
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
@@ -17,6 +24,8 @@ services:
   nginx:
     image: nginx:alpine
     container_name: media-nginx
+    networks:
+      - media-net
     ports:
       - "80:80"
     volumes:
@@ -31,7 +40,7 @@ services:
   plex:
     image: lscr.io/linuxserver/plex:latest
     container_name: plex
-    network_mode: host
+    network_mode: host  # Kept on host for discovery, bypasses bridge
     environment:
       - PUID=1000
       - PGID=1000
@@ -39,10 +48,8 @@ services:
       - VERSION=docker
     volumes:
       - ./plex/config:/config
-      - ./media:/media
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
-      - /mnt/media/${HDD3}:/media/${name3}
     restart: unless-stopped
     deploy:
       resources:
@@ -52,13 +59,14 @@ services:
   transmission:
     image: lscr.io/linuxserver/transmission:latest
     container_name: transmission
+    networks:
+      - media-net
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=Africa/Johannesburg
     volumes:
       - ./transmission/config:/config
-      # - ./Transmission/Downloads:/Downloads
       - /mnt/media/${HDD2}:/downloads
     ports:
       - 9091:9091
@@ -73,6 +81,8 @@ services:
   jellyfin:
     image: lscr.io/linuxserver/jellyfin:latest
     container_name: jellyfin
+    networks:
+      - media-net
     environment:
       - PUID=1000
       - PGID=1000
@@ -81,7 +91,6 @@ services:
       - ./jellyfin/config:/config
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
-      - /mnt/media/${HDD3}:/media/${name3}
     ports:
       - 8096:8096
     restart: unless-stopped
@@ -93,16 +102,16 @@ services:
   radarr:
     image: lscr.io/linuxserver/radarr:latest
     container_name: radarr
+    networks:
+      - media-net
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=Africa/Johannesburg
     volumes:
       - ./radarr/config:/config
-      - ./media:/media
-      - /mnt/media/${HDD1}/Movies:/media/${name1}
+      - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
-      - /mnt/media/${HDD3}/Plex:/media/${name3}
     ports:
       - 7878:7878
     restart: unless-stopped
@@ -114,16 +123,16 @@ services:
   sonarr:
     image: lscr.io/linuxserver/sonarr:latest
     container_name: sonarr
+    networks:
+      - media-net
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=Africa/Johannesburg
     volumes:
       - ./sonarr/config:/config
-      - ./media:/media
-      - /mnt/media/${HDD1}/TV Shows:/media/${name1}
-      - /mnt/media/${HDD2}/TV Shows:/media/${name2}
-      - /mnt/media/${HDD3}/Plex/TV Shows:/media/${name3}
+      - /mnt/media/${HDD1}:/media/${name1}
+      - /mnt/media/${HDD2}:/media/${name2}
     ports:
       - 8989:8989
     restart: unless-stopped
@@ -135,20 +144,16 @@ services:
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
     container_name: bazarr
+    networks:
+      - media-net
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=Africa/Johannesburg
     volumes:
       - ./bazarr/config:/config
-      - ./media:/media
-      - /mnt/media/${HDD1}/Movies:/media/${name1}
-      - /mnt/media/${HDD2}/Movies:/media/${name2}
-      - /mnt/media/${HDD1}/TV Shows:/media/${name1}
-      - /mnt/media/${HDD2}/TV Shows:/media/${name2}
-      - /mnt/media/${HDD3}/Plex/Movies:/media/${name3}
-      - /mnt/media/${HDD3}/Plex/Stand-Up:/media/${name3}
-      - /mnt/media/${HDD3}/Plex/TV Shows:/media/${name3}
+      - /mnt/media/${HDD1}:/media/${name1}
+      - /mnt/media/${HDD2}:/media/${name2}
     ports:
       - 6767:6767
     restart: unless-stopped
@@ -157,20 +162,61 @@ services:
         limits:
           memory: 250M
 
-    lidarr:
+  lidarr:
     image: lscr.io/linuxserver/lidarr:latest
     container_name: lidarr
+    networks:
+      - media-net
     environment:
       - PUID=1000
       - PGID=1000
-      - TZ=Etc/UTC
+      - TZ=Africa/Johannesburg
     volumes:
       - ./lidarr/config:/config
-      - "./Music:/Music"
+      - /mnt/media/${HDD1}:/media/${name1}
+      - /mnt/media/${HDD2}:/media/${name2}
     ports:
-      - 8686:8686          # Lidarr Web UI
+      - 8686:8686
     restart: unless-stopped
     deploy:
       resources:
         limits:
           memory: 250M
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    networks:
+      - media-net
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Africa/Johannesburg
+    volumes:
+      - ./prowlarr/config:/config
+      - /mnt/media/${HDD1}:/media/${name1}
+      - /mnt/media/${HDD2}:/media/${name2}
+    ports:
+      - 9696:9696
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 250M
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    networks:
+      - media-net
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Africa/Johannesburg
+    ports:
+      - 8191:8191
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 200M

@@ -4,6 +4,7 @@
 config/*
 bazarr/config/*
 lidarr/config/*
+prowlarr/config/*
 radarr/config/*
 sonarr/config/*
 transmission/config/*
