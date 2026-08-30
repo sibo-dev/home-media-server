@@ -75,6 +75,19 @@
 <body>
     <div class="container">
         <h1>Media Server Dashboard</h1>
+
+        <!-- Deliberately Separated Pi-hole Admin Card -->
+        <div style="margin-bottom: 40px; display: flex; justify-content: center;">
+            <a href="http://localhost:8080/admin" target="_blank" class="app"
+                style="text-decoration:none; width: 180px;">
+                <!-- Generic green shield placeholder icon logic matching your styles -->
+                <div class="app-logo"
+                    style="display: flex; align-items: center; justify-content: center; background: #24b47e22; color: #24b47e; font-size: 28px; font-weight: bold; margin: 0 auto 12px auto;">
+                    γ</div>
+                <span class="app-link">Pi-hole Admin</span>
+            </a>
+        </div>
+
         <div class="grid">
             <a href="http://localhost:32400/web" target="_blank" class="app" style="text-decoration:none;">
                 <img src="assets/plex.png" alt="Plex" class="app-logo" onerror="this.style.display='none'">
@@ -122,34 +135,22 @@
         </div>
 
     </div>
+
     <script>
-        // Dynamically update app links to use the current hostname
+        // Rewrite every tile's link to use whatever hostname the page was loaded
+        // with (Tailscale name, LAN IP, "localhost", etc.) instead of the
+        // hardcoded "localhost" in the markup above.
         (function () {
             const host = window.location.hostname;
-            const links = [
-                { selector: '.app-link', parentHref: 'http://localhost:32400/web', newPort: '32400', newPath: '/web' },
-                { selector: '.app-link', parentHref: 'http://localhost:8096', newPort: '8096', newPath: '' },
-                { selector: '.app-link', parentHref: 'http://localhost:4000', newPort: '4000', newPath: '' },
-                // { selector: '.app-link', parentHref: 'http://localhost:5800', newPort: '5800', newPath: '' },
-                { selector: '.app-link', parentHref: 'http://localhost:9091', newPort: '9091', newPath: '' },
-                { selector: '.app-link', parentHref: 'http://localhost:7878', newPort: '7878', newPath: '' },
-                { selector: '.app-link', parentHref: 'http://localhost:8989', newPort: '8989', newPath: '' },
-                { selector: '.app-link', parentHref: 'http://localhost:6767', newPort: '6767', newPath: '' },
-                { selector: '.app-link', parentHref: 'http://localhost:8686', newPort: '8686', newPath: '' },
-            ];
-            // Find all .app elements and update their hrefs
-            document.querySelectorAll('.app').forEach(function (app) {
-                const a = app;
+            document.querySelectorAll('.app').forEach(function (a) {
                 const href = a.getAttribute('href');
                 if (!href) return;
-                // Match the port and path from the original href
+                // Match the port and (optional) single path segment from the original href
                 const match = href.match(/localhost:(\d+)(\/\w+)?/);
                 if (match) {
                     const port = match[1];
                     const path = match[2] || '';
-                    // Build new href with current hostname
-                    let newHref = 'http://' + host + ':' + port + path;
-                    a.setAttribute('href', newHref);
+                    a.setAttribute('href', 'http://' + host + ':' + port + path);
                 }
             });
         })();

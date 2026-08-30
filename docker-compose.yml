@@ -16,11 +16,22 @@ services:
       - WATCHTOWER_SCHEDULE=0 0 3 * * 0  # Runs Sundays at 3:00 AM
       - TZ=Africa/Johannesburg
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 100M
+    mem_limit: 100m
 
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    network_mode: host            #
+    environment:
+      - TZ=Africa/Johannesburg
+      - FTLCONF_webserver_api_password=${FTLCONF_webserver_api_password} 
+      - FTLCONF_webserver_port=8080o                                    # v6: replaces WEB_PORT ('o' = plain HTTP, no forced HTTPS redirect). Frees port 80 for nginx.
+      - FTLCONF_LOCAL_IPV4=127.0.0.1
+    volumes:
+      - ./pihole/config:/etc/pihole
+      - ./pihole/dnsmasq.d:/etc/dnsmasq.d
+    restart: unless-stopped
+    mem_limit: 250m
 
   nginx:
     image: nginx:alpine
@@ -33,10 +44,7 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - ./nginx/html:/usr/share/nginx/html:ro
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 100M
+    mem_limit: 100m
 
   plex:
     image: lscr.io/linuxserver/plex:latest
@@ -52,10 +60,7 @@ services:
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 1000M
+    mem_limit: 1000m
 
   transmission:
     image: lscr.io/linuxserver/transmission:latest
@@ -74,10 +79,7 @@ services:
       - 51413:51413
       - 51413:51413/udp
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 300M
+    mem_limit: 300m
 
   jellyfin:
     image: lscr.io/linuxserver/jellyfin:latest
@@ -96,10 +98,7 @@ services:
     ports:
       - 8096:8096
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 1000M
+    mem_limit: 1000m
 
   radarr:
     image: lscr.io/linuxserver/radarr:latest
@@ -117,10 +116,7 @@ services:
     ports:
       - 7878:7878
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 400M
+    mem_limit: 400m
 
   sonarr:
     image: lscr.io/linuxserver/sonarr:latest
@@ -138,10 +134,7 @@ services:
     ports:
       - 8989:8989
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 400M
+    mem_limit: 400m
 
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
@@ -159,10 +152,7 @@ services:
     ports:
       - 6767:6767
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 250M
+    mem_limit: 250m
 
   lidarr:
     image: lscr.io/linuxserver/lidarr:latest
@@ -180,10 +170,7 @@ services:
     ports:
       - 8686:8686
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 250M
+    mem_limit: 250m
 
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest
@@ -201,7 +188,4 @@ services:
     ports:
       - 9696:9696
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 250M
+    mem_limit: 250m
