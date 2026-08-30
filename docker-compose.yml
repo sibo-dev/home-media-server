@@ -105,6 +105,7 @@ services:
       - ./jellyfin/config:/config
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
+      - /mnt/media/${HDD3}:/media/${name3}
     ports:
       - 8096:8096
     restart: unless-stopped
@@ -217,20 +218,3 @@ services:
       resources:
         limits:
           memory: 250M
-
-  flaresolverr:
-    image: ghcr.io/flaresolverr/flaresolverr:latest
-    container_name: flaresolverr
-    networks:
-      - media-net
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Africa/Johannesburg
-    ports:
-      - 8191:8191
-    restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 200M
