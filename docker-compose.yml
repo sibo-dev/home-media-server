@@ -21,19 +21,6 @@ services:
         limits:
           memory: 100M
 
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    container_name: cloudflared
-    networks:
-      - media-net
-    command: tunnel --no-autoupdate run
-    environment:
-      - TUNNEL_TOKEN=${CLOUDFLARED_TOKEN}
-    restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 100M
 
   nginx:
     image: nginx:alpine
