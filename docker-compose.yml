@@ -21,11 +21,11 @@ services:
   pihole:
     image: pihole/pihole:latest
     container_name: pihole
-    network_mode: host            #
+    network_mode: host            # required so Pi-hole sees real client/device IPs on your LAN
     environment:
       - TZ=Africa/Johannesburg
       - FTLCONF_webserver_api_password=${FTLCONF_webserver_api_password} 
-      - FTLCONF_webserver_port=8080o                                    # v6: replaces WEB_PORT ('o' = plain HTTP, no forced HTTPS redirect). Frees port 80 for nginx.
+      - FTLCONF_webserver_port=8080o                             
       - FTLCONF_LOCAL_IPV4=127.0.0.1
     volumes:
       - ./pihole/config:/etc/pihole
@@ -189,3 +189,19 @@ services:
       - 9696:9696
     restart: unless-stopped
     mem_limit: 250m
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:v3.3.25  
+    container_name: flaresolverr
+    networks:
+      - media-net
+    environment:
+      - TZ=Africa/Johannesburg
+      - LOG_LEVEL=info
+    ports:
+      - 8191:8191
+    shm_size: "1gb"
+    restart: unless-stopped
+    mem_limit: 512m
+    labels:
+      - "com.centurylinklabs.watchtower.enable=false"
