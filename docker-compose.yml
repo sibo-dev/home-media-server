@@ -25,7 +25,7 @@ services:
     environment:
       - TZ=Africa/Johannesburg
       - FTLCONF_webserver_api_password=${FTLCONF_webserver_api_password} 
-      - FTLCONF_webserver_port=8080o                             
+      - FTLCONF_webserver_port=8080                             
       - FTLCONF_LOCAL_IPV4=127.0.0.1
     volumes:
       - ./pihole/config:/etc/pihole
@@ -59,6 +59,7 @@ services:
       - ./plex/config:/config
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
+      - /mnt/media/${HDD3}/Plex:/media/${name3}
     restart: unless-stopped
     mem_limit: 1000m
 
@@ -94,7 +95,7 @@ services:
       - ./jellyfin/config:/config
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
-      - /mnt/media/${HDD3}:/media/${name3}
+      - /mnt/media/${HDD3}/Plex:/media/${name3}
     ports:
       - 8096:8096
     restart: unless-stopped
@@ -113,6 +114,7 @@ services:
       - ./radarr/config:/config
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
+      - /mnt/media/${HDD3}/Plex:/media/${name3}
     ports:
       - 7878:7878
     restart: unless-stopped
@@ -131,6 +133,7 @@ services:
       - ./sonarr/config:/config
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
+      - /mnt/media/${HDD3}/Plex:/media/${name3}
     ports:
       - 8989:8989
     restart: unless-stopped
@@ -149,6 +152,7 @@ services:
       - ./bazarr/config:/config
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
+      - /mnt/media/${HDD3}/Plex:/media/${name3}
     ports:
       - 6767:6767
     restart: unless-stopped
@@ -185,6 +189,7 @@ services:
       - ./prowlarr/config:/config
       - /mnt/media/${HDD1}:/media/${name1}
       - /mnt/media/${HDD2}:/media/${name2}
+      - /mnt/media/${HDD3}/Plex:/media/${name3}
     ports:
       - 9696:9696
     restart: unless-stopped

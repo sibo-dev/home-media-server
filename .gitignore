@@ -24,3 +24,6 @@ media/*
 
 # Jellyfin
 jellyfin
+fstab
+.gitignore
+fstab.bak
